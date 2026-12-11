@@ -100,6 +100,7 @@ function getVietnamMinutes() {
   return now.getHours() * 60 + now.getMinutes();
 }
 
+
 function canRegister(date, meal, existing) {
   const today = todayString();
 
@@ -120,25 +121,10 @@ function canRegister(date, meal, existing) {
 
   const minutes = getVietnamMinutes();
 
-  // Hạn đăng ký mới trong ngày: 08:00
-  if (!existing) {
-    if (minutes >= 8 * 60) {
-      return {
-        allowed: false,
-        message: "Đã quá 08:00. Không thể đăng ký mới cho hôm nay."
-      };
-    }
-
-    return {
-      allowed: true
-    };
-  }
-
-  // Sau khi đã đăng ký:
-  // chỉ cho đổi Đúng giờ <-> Ăn trễ trước giờ quy định
+  // Hạn đăng ký và thay đổi trạng thái
   const deadline =
     meal === "Trưa"
-      ? 10 * 60 + 30
+      ? 10 * 60
       : 17 * 60 + 30;
 
   if (minutes >= deadline) {
@@ -146,8 +132,8 @@ function canRegister(date, meal, existing) {
       allowed: false,
       message:
         meal === "Trưa"
-          ? "Đã quá 10:30. Không thể thay đổi suất trưa."
-          : "Đã quá 17:30. Không thể thay đổi suất tối."
+          ? "Đã quá 10:00. Không thể thay đổi suất trưa."
+          : "Đã quá 17:30. Không thể thay đổi suất chiều."
     };
   }
 
@@ -155,6 +141,7 @@ function canRegister(date, meal, existing) {
     allowed: true
   };
 }
+
 
 // ===============================
 // CLOCK
